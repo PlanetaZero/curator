@@ -1,0 +1,203 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://openclaw.io/schemas/state-schema.json",
+  "title": "Batch State Schema",
+  "description": "Schema para archivos de estado de batches en el sistema de curación",
+  "type": "object",
+  "required": [
+    "batch_id",
+    "system",
+    "input",
+    "processing",
+    "output",
+    "errors",
+    "timestamps",
+    "status",
+    "status_history"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Referencia al schema JSON"
+    },
+    "batch_id": {
+      "type": "string",
+      "pattern": "^batch_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "UUID único del batch"
+    },
+    "system": {
+      "type": "object",
+      "required": ["app_version", "hostname", "started_at"],
+      "properties": {
+        "app_version": {
+          "type": "string",
+          "description": "Versión de la aplicación"
+        },
+        "hostname": {
+          "type": "string",
+          "description": "Hostname del sistema donde se procesó"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp ISO del inicio del procesamiento"
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "required": ["type", "source_path", "original_name", "size_bytes", "hash_sha256", "detected_at"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Tipo MIME o identificador del input"
+        },
+        "source_path": {
+          "type": "string",
+          "description": "Ruta original del archivo"
+        },
+        "original_name": {
+          "type": "string",
+          "description": "Nombre original del archivo"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Tamaño del archivo en bytes"
+        },
+        "hash_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Hash SHA256 del archivo original"
+        },
+        "detected_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp de detección"
+        }
+      }
+    },
+    "processing": {
+      "type": "object",
+      "required": ["ingestor_used", "stages"],
+      "properties": {
+        "ingestor_used": {
+          "type": "string",
+          "description": "Nombre y versión del ingestor usado"
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": ["pending", "running", "completed", "failed"]
+              },
+              "started_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "completed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "duration_ms": {
+                "type": "integer"
+              },
+              "metrics": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "current_stage": {
+          "type": "string"
+        },
+        "progress_percentage": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": ["items_count"],
+      "properties": {
+        "items_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Número de items curados generados"
+        },
+        "output_path": {
+          "type": "string",
+          "description": "Ruta al directorio de output"
+        },
+        "available_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp cuando el output está disponible"
+        }
+      }
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lista de errores encontrados durante el procesamiento"
+    },
+    "timestamps": {
+      "type": "object",
+      "required": ["created", "last_updated"],
+      "properties": {
+        "created": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "last_updated": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "received",
+        "validated",
+        "extracting",
+        "extracted",
+        "normalizing",
+        "normalized",
+        "curating",
+        "completed",
+        "failed"
+      ]
+    },
+    "status_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["status", "at", "reason"],
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

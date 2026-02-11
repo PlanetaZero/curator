@@ -1,0 +1,67 @@
+/**
+ * Ejemplo de estructura de conversations.json de ChatGPT
+ * 
+ * Este es un ejemplo simplificado del formato que ChatGPT exporta.
+ * El formato real puede variar ligeramente.
+ */
+
+[
+  {
+    "title": "Conversación de ejemplo",
+    "create_time": 1707235200,
+    "update_time": 1707235800,
+    "mapping": {
+      "conversation-id-1": {
+        "id": "conversation-id-1",
+        "message": null,
+        "parent": null,
+        "children": ["message-id-1"]
+      },
+      "message-id-1": {
+        "id": "message-id-1",
+        "message": {
+          "id": "msg-user-1",
+          "author": {
+            "role": "user",
+            "name": null
+          },
+          "create_time": 1707235200,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": ["Hola, ¿cómo estás?"]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {}
+        },
+        "parent": "conversation-id-1",
+        "children": ["message-id-2"]
+      },
+      "message-id-2": {
+        "id": "message-id-2",
+        "message": {
+          "id": "msg-assistant-1",
+          "author": {
+            "role": "assistant",
+            "name": null
+          },
+          "create_time": 1707235250,
+          "update_time": null,
+          "content": {
+            "content_type": "text",
+            "parts": ["¡Hola! Estoy bien, gracias. Decidí implementar una nueva funcionalidad hoy. ¿En qué puedo ayudarte?"]
+          },
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1,
+          "metadata": {}
+        },
+        "parent": "message-id-1",
+        "children": []
+      }
+    },
+    "moderation_results": []
+  }
+]

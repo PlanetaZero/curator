@@ -1,0 +1,38 @@
+{
+  "name": "curator",
+  "version": "1.0.0",
+  "description": "Sistema de curación de contenido desacoplado y extensible",
+  "main": "dist/cli/index.js",
+  "scripts": {
+    "dev": "tsx watch src/cli/index.ts",
+    "build": "npx tsc -p tsconfig.build.json",
+    "start": "node dist/cli/index.js",
+    "setup": "node scripts/setup-dirs.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest",
+    "test:ui": "vitest --ui"
+  },
+  "keywords": ["curator", "ingestion", "processing", "openclaw"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "yauzl": "^2.10.0",
+    "uuid": "^9.0.1",
+    "zod": "^3.22.4",
+    "chokidar": "^3.6.0",
+    "file-type": "^19.0.0",
+    "winston": "^3.11.0",
+    "ajv": "^8.12.0",
+    "ajv-formats": "^2.1.1"
+  },
+  "devDependencies": {
+    "@types/yauzl": "^2.10.3",
+    "@types/uuid": "^9.0.7",
+    "@types/node": "^20.11.5",
+    "@types/chokidar": "^2.1.3",
+    "typescript": "^5.3.3",
+    "tsx": "^4.7.0",
+    "vitest": "^1.2.0",
+    "@vitest/ui": "^1.2.0"
+  }
+}
